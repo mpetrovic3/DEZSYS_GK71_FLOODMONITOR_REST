@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FloodMonitor - Hochwasser-Frühwarnsystem</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>🌊 FloodMonitor</h1>
+    <p>Hochwasser-Frühwarnsystem – DEZSYS GK71</p>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Einstellungen</h2>
+        <div class="row">
+            <label>Format
+                <select id="format">
+                    <option value="application/json">JSON</option>
+                    <option value="application/xml">XML</option>
+                </select>
+            </label>
+            <label class="check">
+                <input type="checkbox" id="autoRefresh" checked> Auto-Refresh (10s)
+            </label>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Station &amp; Filter</h2>
+        <div class="row">
+            <label>Station <select id="station"></select></label>
+            <label>Von <input type="datetime-local" id="from"></label>
+            <label>Bis <input type="datetime-local" id="to"></label>
+            <label>Warnstufe
+                <select id="warningLevel">
+                    <option value="">Alle</option>
+                    <option value="NORMAL">NORMAL</option>
+                    <option value="WARNING">WARNING</option>
+                    <option value="CRITICAL">CRITICAL</option>
+                    <option value="UNKNOWN">UNKNOWN</option>
+                </select>
+            </label>
+            <label>Limit <input type="number" id="limit" value="50" min="1" max="1000"></label>
+            <button id="apply">Anwenden</button>
+            <button id="refresh">Aktualisieren</button>
+        </div>
+    </section>
+
+    <p id="status" class="status"></p>
+    <div id="error" class="error" style="display:none"></div>
+
+    <section class="card">
+        <h2>Aktuellster Messwert</h2>
+        <div id="current" class="grid"></div>
+    </section>
+
+    <section class="card">
+        <h2>Aktuelle Warnungen</h2>
+        <ul id="alerts" class="alerts"></ul>
+    </section>
+
+    <section class="card">
+        <h2>Historische Messwerte</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Station</th>
+                    <th>Zeitpunkt</th>
+                    <th>Wasserstand (cm)</th>
+                    <th>Durchfluss (m³/s)</th>
+                    <th>Niederschlag (mm/h)</th>
+                    <th>Akku (%)</th>
+                    <th>Status</th>
+                    <th>Warnstufe</th>
+                </tr>
+                </thead>
+                <tbody id="history"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
